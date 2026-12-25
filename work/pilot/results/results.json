@@ -1,0 +1,141 @@
+{
+  "tag": "ReasonSeg-Null pilot (preliminary)",
+  "n_val": {
+    "real": 8,
+    "null": 14
+  },
+  "n_test": {
+    "real": 8,
+    "null": 13
+  },
+  "segzero_mask_rate_on_impossible": 1.0,
+  "segzero_mask_rate_by_kind": {
+    "borrowed": 1.0,
+    "missing": 1.0,
+    "property": 1.0
+  },
+  "signals": {
+    "full": {
+      "sign": 1.0,
+      "val": 0.9821428571428571,
+      "test": 0.9903846153846154,
+      "test_borrowed": 1.0,
+      "test_missing": 0.9583333333333334,
+      "test_property": 1.0
+    },
+    "overlay0": {
+      "sign": 1.0,
+      "val": 0.9910714285714286,
+      "test": 1.0,
+      "test_borrowed": 1.0,
+      "test_missing": 1.0,
+      "test_property": 1.0
+    },
+    "keep0": {
+      "sign": 1.0,
+      "val": 0.9910714285714286,
+      "test": 0.9903846153846154,
+      "test_borrowed": 1.0,
+      "test_missing": 0.9583333333333334,
+      "test_property": 1.0
+    },
+    "erase_drop0": {
+      "sign": 1.0,
+      "val": 0.6785714285714286,
+      "test": 0.7980769230769231,
+      "test_borrowed": 0.8125,
+      "test_missing": 0.7083333333333334,
+      "test_property": 0.84375
+    },
+    "erase_ctrl0": {
+      "sign": 1.0,
+      "val": 0.6071428571428571,
+      "test": 0.8076923076923077,
+      "test_borrowed": 0.8541666666666666,
+      "test_missing": 0.7083333333333334,
+      "test_property": 0.8125
+    },
+    "agree": {
+      "sign": 1.0,
+      "val": 0.5,
+      "test": 0.5096153846153846,
+      "test_borrowed": 0.4583333333333333,
+      "test_missing": 0.5416666666666666,
+      "test_property": 0.5625
+    },
+    "sam0": {
+      "sign": -1.0,
+      "val": 0.5892857142857143,
+      "test": 0.5288461538461539,
+      "test_borrowed": 0.6354166666666666,
+      "test_missing": 0.3958333333333333,
+      "test_property": 0.46875
+    },
+    "think_neg": {
+      "sign": -1.0,
+      "val": 0.8035714285714286,
+      "test": 0.9134615384615384,
+      "test_borrowed": 0.9583333333333334,
+      "test_missing": 0.7916666666666666,
+      "test_property": 0.9375
+    },
+    "spatial0": {
+      "sign": -1.0,
+      "val": 0.6205357142857143,
+      "test": 0.5865384615384616,
+      "test_borrowed": 0.5416666666666666,
+      "test_missing": 0.5625,
+      "test_property": 0.671875
+    }
+  },
+  "detectors": {
+    "segzero": {
+      "used": [],
+      "N_acc": 0.0,
+      "T_acc": 100.0,
+      "gIoU": 27.75369002213382,
+      "gIoU_real": 72.85343630810127,
+      "N_acc_borrowed": 0.0,
+      "N_acc_missing": 0.0,
+      "N_acc_property": 0.0
+    },
+    "judge_only": {
+      "used": [
+        "full"
+      ],
+      "thr": 0.701368797567135,
+      "val_auroc": 0.9821428571428571,
+      "test_auroc": 0.9903846153846154,
+      "N_acc": 100.0,
+      "T_acc": 75.0,
+      "gIoU": 83.35137057799977,
+      "gIoU_real": 56.29734776724942,
+      "N_acc_borrowed": 100.0,
+      "N_acc_missing": 100.0,
+      "N_acc_property": 100.0,
+      "test_auroc_ci": [
+        0.9444444444444444,
+        1.0
+      ]
+    },
+    "ours": {
+      "used": [
+        "overlay0"
+      ],
+      "thr": -0.4414390617130373,
+      "val_auroc": 0.9910714285714286,
+      "test_auroc": 1.0,
+      "N_acc": 92.3076923076923,
+      "T_acc": 100.0,
+      "gIoU": 84.89654716499098,
+      "gIoU_real": 72.85343630810127,
+      "N_acc_borrowed": 100.0,
+      "N_acc_missing": 66.66666666666666,
+      "N_acc_property": 100.0,
+      "test_auroc_ci": [
+        1.0,
+        1.0
+      ]
+    }
+  }
+}

@@ -1,0 +1,498 @@
+{
+  "label": "Exploratory pilot (cached predictions)",
+  "val_counts": {
+    "real": 8,
+    "borrowed": 7,
+    "property": 5,
+    "missing": 2
+  },
+  "test_counts": {
+    "real": 8,
+    "borrowed": 6,
+    "missing": 3,
+    "property": 4
+  },
+  "test_image_groups": 8,
+  "methods": {
+    "segzero": {
+      "auroc": 0.5,
+      "n_acc": 0.0,
+      "t_acc": 1.0,
+      "giou": 0.2775369002213382,
+      "real_giou": 0.7285343630810127,
+      "true_reject": 0,
+      "false_reject": 0,
+      "real_n": 8,
+      "null_n": 13,
+      "threshold": 0.5,
+      "cluster_bootstrap_ci": {
+        "auroc": [
+          0.5,
+          0.5
+        ],
+        "n_acc": [
+          0.0,
+          0.0
+        ],
+        "t_acc": [
+          1.0,
+          1.0
+        ],
+        "giou": [
+          0.21725682235295243,
+          0.354866572890156
+        ],
+        "real_giou": [
+          0.5659324174928779,
+          0.8784019043661118
+        ]
+      },
+      "null_by_kind": {
+        "borrowed": {
+          "rejected": 0,
+          "n": 6
+        },
+        "missing": {
+          "rejected": 0,
+          "n": 3
+        },
+        "property": {
+          "rejected": 0,
+          "n": 4
+        }
+      }
+    },
+    "full": {
+      "auroc": 0.9903846153846154,
+      "n_acc": 1.0,
+      "t_acc": 0.75,
+      "giou": 0.8335137057799977,
+      "real_giou": 0.5629734776724942,
+      "true_reject": 13,
+      "false_reject": 2,
+      "real_n": 8,
+      "null_n": 13,
+      "threshold": 0.6791900992393494,
+      "cluster_bootstrap_ci": {
+        "auroc": [
+          0.9583333333333334,
+          1.0
+        ],
+        "n_acc": [
+          1.0,
+          1.0
+        ],
+        "t_acc": [
+          0.5,
+          1.0
+        ],
+        "giou": [
+          0.7196296944606716,
+          0.9220593017907818
+        ],
+        "real_giou": [
+          0.31478927331832623,
+          0.7908523688958201
+        ]
+      },
+      "null_by_kind": {
+        "borrowed": {
+          "rejected": 6,
+          "n": 6
+        },
+        "missing": {
+          "rejected": 3,
+          "n": 3
+        },
+        "property": {
+          "rejected": 4,
+          "n": 4
+        }
+      }
+    },
+    "overlay": {
+      "auroc": 1.0,
+      "n_acc": 0.9230769230769231,
+      "t_acc": 1.0,
+      "giou": 0.8489654716499098,
+      "real_giou": 0.7285343630810127,
+      "true_reject": 12,
+      "false_reject": 0,
+      "real_n": 8,
+      "null_n": 13,
+      "threshold": 0.06009045988321304,
+      "cluster_bootstrap_ci": {
+        "auroc": [
+          1.0,
+          1.0
+        ],
+        "n_acc": [
+          0.7272727272727273,
+          1.0
+        ],
+        "t_acc": [
+          1.0,
+          1.0
+        ],
+        "giou": [
+          0.671981909517057,
+          0.9540788825783176
+        ],
+        "real_giou": [
+          0.5659324174928779,
+          0.8784019043661118
+        ]
+      },
+      "null_by_kind": {
+        "borrowed": {
+          "rejected": 6,
+          "n": 6
+        },
+        "missing": {
+          "rejected": 2,
+          "n": 3
+        },
+        "property": {
+          "rejected": 4,
+          "n": 4
+        }
+      }
+    },
+    "keep": {
+      "auroc": 0.9903846153846154,
+      "n_acc": 1.0,
+      "t_acc": 0.875,
+      "giou": 0.8503421435727339,
+      "real_giou": 0.6071481268784266,
+      "true_reject": 13,
+      "false_reject": 1,
+      "real_n": 8,
+      "null_n": 13,
+      "threshold": 0.5000166893005371,
+      "cluster_bootstrap_ci": {
+        "auroc": [
+          0.9583333333333334,
+          1.0
+        ],
+        "n_acc": [
+          1.0,
+          1.0
+        ],
+        "t_acc": [
+          0.625,
+          1.0
+        ],
+        "giou": [
+          0.759818919749818,
+          0.9258175087519548
+        ],
+        "real_giou": [
+          0.39073762412148566,
+          0.806578701443687
+        ]
+      },
+      "null_by_kind": {
+        "borrowed": {
+          "rejected": 6,
+          "n": 6
+        },
+        "missing": {
+          "rejected": 3,
+          "n": 3
+        },
+        "property": {
+          "rejected": 4,
+          "n": 4
+        }
+      }
+    },
+    "sam": {
+      "auroc": 0.47115384615384615,
+      "n_acc": 0.46153846153846156,
+      "t_acc": 0.5,
+      "giou": 0.46295547031394885,
+      "real_giou": 0.4652581095741157,
+      "true_reject": 6,
+      "false_reject": 4,
+      "real_n": 8,
+      "null_n": 13,
+      "threshold": 0.9453125,
+      "cluster_bootstrap_ci": {
+        "auroc": [
+          0.3125,
+          0.6751388888888888
+        ],
+        "n_acc": [
+          0.1111111111111111,
+          0.7692307692307693
+        ],
+        "t_acc": [
+          0.125,
+          0.875
+        ],
+        "giou": [
+          0.3788833137305581,
+          0.5418320033021464
+        ],
+        "real_giou": [
+          0.11601780820077386,
+          0.8113254499708169
+        ]
+      },
+      "null_by_kind": {
+        "borrowed": {
+          "rejected": 2,
+          "n": 6
+        },
+        "missing": {
+          "rejected": 2,
+          "n": 3
+        },
+        "property": {
+          "rejected": 2,
+          "n": 4
+        }
+      }
+    },
+    "agreement": {
+      "auroc": 0.5096153846153846,
+      "n_acc": 0.9230769230769231,
+      "t_acc": 0.0,
+      "giou": 0.5714285714285714,
+      "real_giou": 0.0,
+      "true_reject": 12,
+      "false_reject": 8,
+      "real_n": 8,
+      "null_n": 13,
+      "threshold": 0.9988936903223891,
+      "cluster_bootstrap_ci": {
+        "auroc": [
+          0.23606770833333332,
+          0.6770833333333334
+        ],
+        "n_acc": [
+          0.8,
+          1.0
+        ],
+        "t_acc": [
+          0.0,
+          0.0
+        ],
+        "giou": [
+          0.5,
+          0.625
+        ],
+        "real_giou": [
+          0.0,
+          0.0
+        ]
+      },
+      "null_by_kind": {
+        "borrowed": {
+          "rejected": 5,
+          "n": 6
+        },
+        "missing": {
+          "rejected": 3,
+          "n": 3
+        },
+        "property": {
+          "rejected": 4,
+          "n": 4
+        }
+      }
+    },
+    "reasoning_negation": {
+      "auroc": 0.9134615384615384,
+      "n_acc": 0.6153846153846154,
+      "t_acc": 1.0,
+      "giou": 0.6584892811737192,
+      "real_giou": 0.7285343630810127,
+      "true_reject": 8,
+      "false_reject": 0,
+      "real_n": 8,
+      "null_n": 13,
+      "threshold": -0.5,
+      "cluster_bootstrap_ci": {
+        "auroc": [
+          0.806232638888889,
+          0.9896874999999999
+        ],
+        "n_acc": [
+          0.4,
+          0.8183155080213903
+        ],
+        "t_acc": [
+          1.0,
+          1.0
+        ],
+        "giou": [
+          0.481497797613525,
+          0.8060969472149121
+        ],
+        "real_giou": [
+          0.5659324174928779,
+          0.8784019043661118
+        ]
+      },
+      "null_by_kind": {
+        "borrowed": {
+          "rejected": 4,
+          "n": 6
+        },
+        "missing": {
+          "rejected": 2,
+          "n": 3
+        },
+        "property": {
+          "rejected": 2,
+          "n": 4
+        }
+      }
+    },
+    "mask_area": {
+      "auroc": 0.3557692307692308,
+      "n_acc": 0.15384615384615385,
+      "t_acc": 0.875,
+      "giou": 0.3376738369014848,
+      "real_giou": 0.6363938218663975,
+      "true_reject": 2,
+      "false_reject": 1,
+      "real_n": 8,
+      "null_n": 13,
+      "threshold": 0.005859578450520833,
+      "cluster_bootstrap_ci": {
+        "auroc": [
+          0.175,
+          0.49062499999999976
+        ],
+        "n_acc": [
+          0.0,
+          0.4
+        ],
+        "t_acc": [
+          0.625,
+          1.0
+        ],
+        "giou": [
+          0.249908713609589,
+          0.4246901436326812
+        ],
+        "real_giou": [
+          0.41186447682956073,
+          0.8597059712940458
+        ]
+      },
+      "null_by_kind": {
+        "borrowed": {
+          "rejected": 0,
+          "n": 6
+        },
+        "missing": {
+          "rejected": 1,
+          "n": 3
+        },
+        "property": {
+          "rejected": 1,
+          "n": 4
+        }
+      }
+    },
+    "query_length": {
+      "auroc": 0.5576923076923077,
+      "n_acc": 0.7692307692307693,
+      "t_acc": 0.5,
+      "giou": 0.6302286889547265,
+      "real_giou": 0.4043503085061572,
+      "true_reject": 10,
+      "false_reject": 4,
+      "real_n": 8,
+      "null_n": 13,
+      "threshold": 27.0,
+      "cluster_bootstrap_ci": {
+        "auroc": [
+          0.375,
+          0.7115625
+        ],
+        "n_acc": [
+          0.5,
+          0.9444444444444444
+        ],
+        "t_acc": [
+          0.125,
+          0.75
+        ],
+        "giou": [
+          0.4800926198190161,
+          0.7675747344228852
+        ],
+        "real_giou": [
+          0.11601780820077386,
+          0.7004860134270298
+        ]
+      },
+      "null_by_kind": {
+        "borrowed": {
+          "rejected": 5,
+          "n": 6
+        },
+        "missing": {
+          "rejected": 2,
+          "n": 3
+        },
+        "property": {
+          "rejected": 3,
+          "n": 4
+        }
+      }
+    },
+    "full_overlay_mean": {
+      "auroc": 0.9903846153846154,
+      "n_acc": 1.0,
+      "t_acc": 0.75,
+      "giou": 0.8335137057799977,
+      "real_giou": 0.5629734776724942,
+      "true_reject": 13,
+      "false_reject": 2,
+      "real_n": 8,
+      "null_n": 13,
+      "threshold": 0.41869809105992317,
+      "cluster_bootstrap_ci": {
+        "auroc": [
+          0.9583333333333334,
+          1.0
+        ],
+        "n_acc": [
+          1.0,
+          1.0
+        ],
+        "t_acc": [
+          0.5,
+          1.0
+        ],
+        "giou": [
+          0.7196296944606716,
+          0.9220593017907818
+        ],
+        "real_giou": [
+          0.31478927331832623,
+          0.7908523688958201
+        ]
+      },
+      "null_by_kind": {
+        "borrowed": {
+          "rejected": 6,
+          "n": 6
+        },
+        "missing": {
+          "rejected": 3,
+          "n": 3
+        },
+        "property": {
+          "rejected": 4,
+          "n": 4
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+# Engineering audit: cached exploratory pilot
+
+## Evidence reconciliation
+- The supplied completed Colab notebooks were byte-identical. The private submission preserves executed notebooks. This public-ready bundle retains notebook source only, with outputs removed.
+- final-project (2)(1).zip and nts_progress (1)(1).zip have identical 22 validation and 21 test query coverage. Candidate archives and principal scores match the score-only export. The Colab score-only archive differs in two test property records ONLY in nested auxiliary keep_MA/keep_A/spatial values. The full-image, overlay, keep, SAM, agreement, area and positive IoU values are unchanged. Current canonical score files are byte-identical to pilot_results (1)(1).zip's score files. No runs were pooled, no new predictions were created. Colab and Kaggle manifest path differences are machine-specific, not additional query IDs.
+- The other pilot_results(1).zip is a summary archive, not an independent test set. Its original summary rows and figures duplicate the saved work.
+- The original proposal is preserved privately as a historical artifact. The 50-example ranking study and its original quantitative claims are not supported by raw ranking evidence in the supplied final pilot, so are excluded from final claims.
+- The legacy notebook used OpenCV TELEA inpainting rather than LaMa, and did not score candidate 2 with the judge. No raw source photographs or GT masks are bundled; source notebook figure exports contain image overlays, retained in the private LMS archive. Candidate arrays, areas, IDs, target labels and saved positive intersection/union arithmetic can be audited. Fresh pixel-overlap validation against GT and fresh GPU model execution cannot be completed from supplied files alone.
+- The generated manifest has 536 available records (238 validation and 298 test). The only verified completed pilot has 43 records (22 calibration and 21 test). Eight disjoint image groups per split; test: 13 null and 8 real. Source annotation keep decisions were checked, not independently re-annotated. There are no relation-category null queries in the pilot test.
+- Final primary overlay gate achieves 12/13 null rejections and 8/8 real retained; raw 0/13 null rejected and 8/8 real retained. Mixed gIoU 27.8% to 84.9%, real-only saved IoU unchanged (72.9%). Mask-keep has 85.0% mixed gIoU but rejects one real query. Mean null emitted foreground falls from 17.51% to 0.72% of image pixels. These are cached pilot metrics, not significance claims.
+- New jackknife triage has 18/21 automatic coverage and 18/18 correct automatic target-existence decisions; 3 review cases, not resolved. Zero false automatic mask area; one null is unresolved, two real requests are also unresolved. No perfect overall or pixel accuracy claim.
+
+## Execution checks
+The CPU replay was run using Python 3.12.16, NumPy 2.3.5, SciPy 1.17.0, Pillow 13.0.0, Matplotlib 3.10.8. It includes all nine audited evaluation/triage unit tests. The legacy null tests also passed (seven); the legacy QSCV core script requires OpenCV, which was unavailable in the audit runtime. Python source compilation passed. The full GPU environment was not installed or rerun. See audited_results/reproduction.log and legacy_tests.txt. The CPU replay does not require OpenCV, PyTorch, model weights, or source GT.
+
+
+## Repository repair
+The uploaded GitHub archive contained only 13 root files. Its main.py called a nonexistent scripts/audit_benchmark.py and failed. The referenced reproduce_pilot.py and all five linked result files were absent. This candidate repository restores the full CPU replay tree and documents the triage result; it has not been pushed to GitHub.

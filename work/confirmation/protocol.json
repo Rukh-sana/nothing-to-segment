@@ -1,0 +1,9 @@
+{
+  "val_pairs": 0,
+  "test_pairs": 0,
+  "seed": 2026,
+  "primary": "overlay",
+  "threshold": "validation balanced accuracy",
+  "n_candidates": 2,
+  "excluded": "all pilot test image groups"
+}

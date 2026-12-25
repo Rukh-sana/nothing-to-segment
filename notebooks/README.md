@@ -1,0 +1,2 @@
+# Notebook sources
+The two completed pilot notebooks are **source-only copies** with saved execution outputs removed for public distribution. The private LMS archive preserves the original executed notebooks and their photo overlays. CPU_Reproduce.ipynb is an optional CPU replay wrapper. The fresh GPU continuation is prepared but not executed. No fresh inference or confirmation results are claimed.

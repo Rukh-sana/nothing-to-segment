@@ -1,0 +1,22 @@
+Additional legacy direct tests (not required for audited CPU reproduction):
+Traceback (most recent call last):
+  File "/workspace/scratch/bb62fc6f2f41/release_build/final-project/tests/test_core.py", line 10, in <module>
+    from qscv.metrics import paired_bootstrap  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/bb62fc6f2f41/release_build/final-project/qscv/metrics.py", line 9, in <module>
+    from .scoring import SELECTORS, choose, make_type_aware
+  File "/workspace/scratch/bb62fc6f2f41/release_build/final-project/qscv/scoring.py", line 17, in <module>
+    from .spatial import relation_score
+  File "/workspace/scratch/bb62fc6f2f41/release_build/final-project/qscv/spatial.py", line 12, in <module>
+    import cv2
+ModuleNotFoundError: No module named 'cv2'
+core exit=1
+ok test_parse_edit
+ok test_relation_words
+ok test_borrowed_never_own
+ok test_build_manifest
+ok test_think_negation
+ok test_auroc_and_acc
+ok test_detector_learns_direction
+null exit=0
+Python compileall: passed for scripts, qscv, nts, tests and reproduce_pilot.py

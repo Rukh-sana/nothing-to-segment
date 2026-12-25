@@ -1,0 +1,98 @@
+{
+  "val": {
+    "manifest_counts": {
+      "real": 93,
+      "borrowed": 70,
+      "missing": 32,
+      "property": 41,
+      "relation": 2
+    },
+    "pair_count": 93,
+    "pilot_counts": {
+      "real": 8,
+      "borrowed": 7,
+      "property": 5,
+      "missing": 2
+    },
+    "review": {
+      "borrowed": {
+        "generated": 100,
+        "kept": 70,
+        "dropped": 24,
+        "unreviewed": 6
+      },
+      "missing": {
+        "generated": 67,
+        "kept": 32,
+        "dropped": 34,
+        "unreviewed": 1
+      },
+      "property": {
+        "generated": 77,
+        "kept": 41,
+        "dropped": 35,
+        "unreviewed": 1
+      },
+      "relation": {
+        "generated": 5,
+        "kept": 2,
+        "dropped": 2,
+        "unreviewed": 1
+      },
+      "all": {
+        "generated": 249,
+        "kept": 145,
+        "dropped": 95,
+        "unreviewed": 9
+      }
+    }
+  },
+  "test": {
+    "manifest_counts": {
+      "real": 123,
+      "borrowed": 86,
+      "missing": 38,
+      "property": 45,
+      "relation": 6
+    },
+    "pair_count": 123,
+    "pilot_counts": {
+      "real": 8,
+      "borrowed": 6,
+      "missing": 3,
+      "property": 4
+    },
+    "review": {
+      "borrowed": {
+        "generated": 200,
+        "kept": 86,
+        "dropped": 44,
+        "unreviewed": 70
+      },
+      "missing": {
+        "generated": 112,
+        "kept": 38,
+        "dropped": 38,
+        "unreviewed": 36
+      },
+      "property": {
+        "generated": 120,
+        "kept": 45,
+        "dropped": 35,
+        "unreviewed": 40
+      },
+      "relation": {
+        "generated": 15,
+        "kept": 6,
+        "dropped": 4,
+        "unreviewed": 5
+      },
+      "all": {
+        "generated": 447,
+        "kept": 175,
+        "dropped": 121,
+        "unreviewed": 151
+      }
+    }
+  }
+}

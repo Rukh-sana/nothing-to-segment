@@ -1,0 +1,90 @@
+
+$ python scripts/audit_benchmark.py
+# Annotation audit
+
+| Split | Category | Generated | Kept | Explicitly dropped | Unreviewed |
+|---|---|---:|---:|---:|---:|
+| val | borrowed | 100 | 70 | 24 | 6 |
+| val | missing | 67 | 32 | 34 | 1 |
+| val | property | 77 | 41 | 35 | 1 |
+| val | relation | 5 | 2 | 2 | 1 |
+| val | all | 249 | 145 | 95 | 9 |
+| test | borrowed | 200 | 86 | 44 | 70 |
+| test | missing | 112 | 38 | 38 | 36 |
+| test | property | 120 | 45 | 35 | 40 |
+| test | relation | 15 | 6 | 4 | 5 |
+| test | all | 447 | 175 | 121 | 151 |
+
+Every accepted null ID matches an explicit yes decision; all blank entries are excluded, not labeled as rejected. No image filename overlaps between the available val/test manifests. The review decisions are supplied annotations; reviewer identities, independent agreement and correctness have not been verified.
+
+$ python scripts/evaluate_verified.py --val work/pilot/pilot_val.jsonl work/pilot/scores_val.jsonl work/pilot/cands_val --test work/pilot/pilot_test.jsonl work/pilot/scores_test.jsonl work/pilot/cands_test --out audited_results/pilot --label Exploratory pilot (cached predictions) --n-boot 1000
+# Exploratory pilot (cached predictions)
+
+Validation: {'real': 8, 'borrowed': 7, 'property': 5, 'missing': 2}. Test: {'real': 8, 'borrowed': 6, 'missing': 3, 'property': 4}, 8 image groups.
+
+Overlay is the primary method; full and keep are judge baselines. Fixed mean is secondary, not a claimed superior method. All thresholds maximize validation balanced accuracy. Empty masks remain empty.
+
+| Method | AUROC | N-acc (%) | T-acc (%) | gIoU all (%) | Real IoU (%) | Correct nulls | Incorrect real rejections |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| segzero | — | 0.0 | 100.0 | 27.8 | 72.9 | 0/13 | 0/8 |
+| full | 0.990 | 100.0 | 75.0 | 83.4 | 56.3 | 13/13 | 2/8 |
+| overlay | 1.000 | 92.3 | 100.0 | 84.9 | 72.9 | 12/13 | 0/8 |
+| keep | 0.990 | 100.0 | 87.5 | 85.0 | 60.7 | 13/13 | 1/8 |
+| sam | 0.471 | 46.2 | 50.0 | 46.3 | 46.5 | 6/13 | 4/8 |
+| agreement | 0.510 | 92.3 | 0.0 | 57.1 | 0.0 | 12/13 | 8/8 |
+| reasoning_negation | 0.913 | 61.5 | 100.0 | 65.8 | 72.9 | 8/13 | 0/8 |
+| mask_area | 0.356 | 15.4 | 87.5 | 33.8 | 63.6 | 2/13 | 1/8 |
+| query_length | 0.558 | 76.9 | 50.0 | 63.0 | 40.4 | 10/13 | 4/8 |
+| full_overlay_mean | 0.990 | 100.0 | 75.0 | 83.4 | 56.3 | 13/13 | 2/8 |
+
+Image-group bootstrap intervals in metrics.json are conditional on the sampled groups and fixed validation thresholds. A degenerate interval on an all-success tiny sample is not proof of certainty. Query length is a crude text-only confounding check, not a vision baseline. Test class prevalence affects mixed gIoU. Original photographs and masks are required to independently check the saved positive IoUs.
+
+$ python -m unittest discover -s tests -p test_verified.py -v
+test_counts_and_correct_empty_giou (test_verified.TestVerified.test_counts_and_correct_empty_giou) ... ok
+test_duplicate_ids_rejected (test_verified.TestVerified.test_duplicate_ids_rejected) ... ok
+test_empty_mask_stays_empty (test_verified.TestVerified.test_empty_mask_stays_empty) ... ok
+test_fit_no_test_labels (test_verified.TestVerified.test_fit_no_test_labels) ... ok
+test_incomplete_scores_rejected (test_verified.TestVerified.test_incomplete_scores_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.080s
+
+OK
+
+$ python scripts/plot_audited.py
+
+$ python scripts/calibration_triage.py
+# Image-group jackknife triage
+
+Calibration: 22 queries from 8 images. Test: 21 queries from 8 images.
+Fold thresholds range from 0.06009046 to 0.18243505.
+
+| Method | Null empty / mask / review | Real mask / empty / review | Auto coverage | Auto decision accuracy | Mean null emitted foreground |
+|---|---|---|---:|---:|---:|
+| Seg-Zero | 0 / 13 / 0 | 8 / 0 / 0 | 100.0% | 38.1% | 17.51% |
+| Full image | 13 / 0 / 0 | 6 / 2 / 0 | 100.0% | 90.5% | 0.00% |
+| Mask keep | 13 / 0 / 0 | 7 / 1 / 0 | 100.0% | 95.2% | 0.00% |
+| Single overlay | 12 / 1 / 0 | 8 / 0 / 0 | 100.0% | 95.2% | 0.72% |
+| Full-image triage | 13 / 0 / 0 | 6 / 2 / 0 | 100.0% | 90.5% | 0.00% |
+| Mask-keep triage | 13 / 0 / 0 | 7 / 1 / 0 | 100.0% | 95.2% | 0.00% |
+| Jackknife triage | 12 / 0 / 1 | 6 / 0 / 2 | 85.7% | 100.0% | 0.00% |
+
+The identical jackknife rule is also applied to full-image and mask-keep scores as matched controls. Neither defers a test case in this pilot; their original false real rejections remain.
+
+Mean null emitted foreground = mean fraction of image pixels sent as a mask on absent queries, over all null queries (including review as no automatic mask). This is different from gIoU. Review cases remain unresolved. Do not compare triage gIoU to binary gates as if review were a correct empty output.
+A mask decision can still have low pixel IoU. Full-pair success requires correct automatic action on every query for that image; quality-aware success additionally requires saved IoU >= 0.5 for the real query.
+The thresholds are fit by balanced accuracy on the remaining calibration image groups, using the smallest threshold in ties. The gate has no new learned model parameters, but requires labeled calibration.
+This audit is post hoc on an already inspected pilot. Confirmation requires an untouched image-level test set. No statistical superiority is claimed.
+
+$ python -m unittest discover -s tests -p test_triage.py -v
+test_boundary_and_empty (test_triage.TestTriage.test_boundary_and_empty) ... ok
+test_group_split (test_triage.TestTriage.test_group_split) ... ok
+test_invalid (test_triage.TestTriage.test_invalid) ... ok
+test_three_actions (test_triage.TestTriage.test_three_actions) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
+
+PASS: saved pilot reproduced and CPU validation tests complete. No fresh GPU inference was performed.
