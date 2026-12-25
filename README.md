@@ -95,6 +95,6 @@ No-target segmentation and hallucination are established research topics. GRES (
 - `audited_results/`: verified metrics, CSV decisions, figures and execution logs.
 - `GITHUB_UPLOAD.md`: publication checklist.
 
-Intended public repository: https://github.com/Rukh-sana/nothing-to-segment. This corrected upload bundle has not been pushed. For reliable marking, use the complete private LMS submission ZIP. Upload this authorized directory tree preserving relative paths.
+Intended public repository: https://github.com/Rukh-sana/nothing-to-segment. 
 
 This archive is self-contained for CPU reproduction. For public distribution, verify upstream ReasonSeg/model licences and permissions for derived masks, annotated queries and source imagery. The original ground-truth image dataset, original photo overlays, model weights, presentation and video are not included in this public-ready bundle. Confirm redistribution rights for queries, derived masks and scores before publishing; if rights are uncertain, keep them private and share the LMS archive with the assessor. Do not upload private data, model tokens or credentials. The GitHub repository has not been automatically modified.
