@@ -1,0 +1,18 @@
+# Core (needed for everything, including the CPU smoke test)
+numpy>=1.24
+pillow>=10.0
+opencv-python-headless>=4.8
+matplotlib>=3.7
+scipy>=1.10
+tqdm>=4.65
+
+# Real backend (GPU). Install these to run Seg-Zero / Qwen2.5-VL / SAM 2 / LaMa / Grounding DINO
+torch>=2.3
+torchvision
+transformers>=4.49
+accelerate>=0.30
+bitsandbytes>=0.43        # 4-bit loading, as in the pilot
+qwen-vl-utils>=0.0.8
+# simple-lama-inpainting: install with  pip install --no-deps simple-lama-inpainting fire  (its pillow<10 pin fails to build on new Python)
+# SAM 2: pip install "git+https://github.com/facebookresearch/sam2.git"
+datasets>=2.18             # downloads ReasonSeg from Hugging Face

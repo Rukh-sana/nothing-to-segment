@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+data/
+runs/
+work/reasonseg_hf/
+*.tmp
+*.tmp.npz
+nts_confirmation_checkpoint.zip
