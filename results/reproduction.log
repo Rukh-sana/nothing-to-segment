@@ -17,7 +17,7 @@ $ python scripts/audit_benchmark.py
 
 Every accepted null ID matches an explicit yes decision; all blank entries are excluded, not labeled as rejected. No image filename overlaps between the available val/test manifests. The review decisions are supplied annotations; reviewer identities, independent agreement and correctness have not been verified.
 
-$ python scripts/evaluate_verified.py --val work/pilot/pilot_val.jsonl work/pilot/scores_val.jsonl work/pilot/cands_val --test work/pilot/pilot_test.jsonl work/pilot/scores_test.jsonl work/pilot/cands_test --out audited_results/pilot --label Exploratory pilot (cached predictions) --n-boot 1000
+$ python scripts/evaluate_verified.py --val work/pilot/pilot_val.jsonl work/pilot/scores_val.jsonl work/pilot/cands_val --test work/pilot/pilot_test.jsonl work/pilot/scores_test.jsonl work/pilot/cands_test --out results/pilot --label Exploratory pilot (cached predictions) --n-boot 1000
 # Exploratory pilot (cached predictions)
 
 Validation: {'real': 8, 'borrowed': 7, 'property': 5, 'missing': 2}. Test: {'real': 8, 'borrowed': 6, 'missing': 3, 'property': 4}, 8 image groups.
@@ -47,7 +47,7 @@ test_fit_no_test_labels (test_verified.TestVerified.test_fit_no_test_labels) ...
 test_incomplete_scores_rejected (test_verified.TestVerified.test_incomplete_scores_rejected) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 1.080s
+Ran 5 tests in 0.856s
 
 OK
 

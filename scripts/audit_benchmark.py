@@ -4,7 +4,7 @@ from pathlib import Path
 from collections import Counter
 import _path
 from evaluate_verified import read_jsonl
-p=argparse.ArgumentParser(); p.add_argument('--work',default='work'); p.add_argument('--out',default='audited_results'); a=p.parse_args()
+p=argparse.ArgumentParser(); p.add_argument('--work',default='work'); p.add_argument('--out',default='results'); a=p.parse_args()
 root=Path(a.work);out=Path(a.out);out.mkdir(parents=True,exist_ok=True)
 lines=['# Annotation audit','', '| Split | Category | Generated | Kept | Explicitly dropped | Unreviewed |','|---|---|---:|---:|---:|---:|']
 result={}; image_sets=[]

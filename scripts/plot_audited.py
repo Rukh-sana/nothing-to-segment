@@ -5,8 +5,8 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
-p=argparse.ArgumentParser();p.add_argument('--results',default='audited_results/pilot/metrics.json')
-p.add_argument('--audit',default='audited_results/benchmark_audit.json');p.add_argument('--out',default='audited_results/figures');a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--results',default='results/pilot/metrics.json')
+p.add_argument('--audit',default='results/benchmark_audit.json');p.add_argument('--out',default='results/figures');a=p.parse_args()
 out=Path(a.out);out.mkdir(parents=True,exist_ok=True)
 r=json.loads(Path(a.results).read_text())
 ms=['segzero','full','overlay','keep']; names=['Seg-Zero','Full image','Mask overlay','Mask keep']

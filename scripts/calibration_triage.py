@@ -75,7 +75,7 @@ def summarize(rows, method, threshold=None, thresholds=None):
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[1])
-    a=p.parse_args(); r=a.root; d=r/'work/pilot'; o=r/'audited_results/triage'; o.mkdir(parents=True,exist_ok=True)
+    a=p.parse_args(); r=a.root; d=r/'work/pilot'; o=r/'results/triage'; o.mkdir(parents=True,exist_ok=True)
     v,t=(load(s,d/f'pilot_{s}.jsonl',d/f'scores_{s}.jsonl',d/f'cands_{s}') for s in ('val','test'))
     if {x['pair_id'] for x in v}&{x['pair_id'] for x in t}: raise ValueError('Pair leakage')
     folds=jackknife(v); th=[x['threshold'] for x in folds]

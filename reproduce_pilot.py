@@ -8,7 +8,7 @@ steps = [
     ["scripts/audit_benchmark.py"],
     ["scripts/evaluate_verified.py", "--val", "work/pilot/pilot_val.jsonl", "work/pilot/scores_val.jsonl", "work/pilot/cands_val",
      "--test", "work/pilot/pilot_test.jsonl", "work/pilot/scores_test.jsonl", "work/pilot/cands_test",
-     "--out", "audited_results/pilot", "--label", "Exploratory pilot (cached predictions)", "--n-boot", "1000"],
+     "--out", "results/pilot", "--label", "Exploratory pilot (cached predictions)", "--n-boot", "1000"],
     ["-m", "unittest", "discover", "-s", "tests", "-p", "test_verified.py", "-v"],
     ["scripts/plot_audited.py"],
     ["scripts/calibration_triage.py"],

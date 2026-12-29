@@ -58,11 +58,11 @@ The overlay gate retains all real masks and reduces mean automatically emitted f
 
 18/21 decisions are automatic (85.7% coverage), and 18/18 automatic existence decisions match the supplied labels. Three cases require review. Identical jackknife controls on full-image and mask-keep scores defer no test cases and still make two and one false real rejections, respectively. See the full triage report. This is **conditional accuracy**, not 100% accuracy on all queries, and not 100% pixel IoU. The gate emits zero automatic false-mask pixels on the 13 nulls but one null case is unresolved. This trades coverage for reliability, retaining six real masks automatically rather than eight. Among those six, saved mean mask IoU is 73.7%; even correct existence decisions do not guarantee correct segmentation. The single overlay gate gets every query's existence decision right on 7/8 image groups, including real IoU >= 0.5 on 6/8 groups. The triage gate resolves all queries correctly on 6/8 groups, including mask IoU >= 0.5 on 5/8 groups; it defers cases on two groups.
 
-![Threshold sensitivity](audited_results/triage/triage_band.png)
+![Threshold sensitivity](results/triage/triage_band.png)
 
-![Normalized foreground area](audited_results/triage/hallucinated_area.png)
+![Normalized foreground area](results/triage/hallucinated_area.png)
 
-See [binary results](audited_results/pilot/results.md), [binary metrics](audited_results/pilot/metrics.json), [per-query predictions](audited_results/pilot/predictions.csv), [CPU run log](audited_results/reproduction.log), [paired mask illustration](audited_results/figures/qualitative-proof.png), [triage report](audited_results/triage/results.md), [all triage decisions](audited_results/triage/decisions.csv), [Colab pilot source](notebooks/completed_pilot.ipynb), and [Kaggle pilot source](notebooks/completed_kaggle_pilot.ipynb). The private LMS archive preserves the executed originals and raw Seg-Zero overlays; this public-ready bundle strips notebook outputs.
+See [binary results](results/pilot/results.md), [binary metrics](results/pilot/metrics.json), [per-query predictions](results/pilot/predictions.csv), [CPU run log](results/reproduction.log), [paired mask illustration](results/figures/qualitative-proof.png), [triage report](results/triage/results.md), [all triage decisions](results/triage/decisions.csv), [Colab pilot source](notebooks/completed_pilot.ipynb), and [Kaggle pilot source](notebooks/completed_kaggle_pilot.ipynb). The private LMS archive preserves the executed originals and raw Seg-Zero overlays; this public-ready bundle strips notebook outputs.
 
 ### Metric definitions and caveats
 
@@ -92,10 +92,10 @@ No-target segmentation and hallucination are established research topics. GRES (
 - `work/manifests/`, `work/null/`: source query manifest and review decisions.
 - `work/confirmation/`: saved holdout protocol and cached validation records.
 - `notebooks/`: source-only notebooks and optional confirmation workflow.
-- `audited_results/`: verified metrics, CSV decisions, figures and execution logs.
+- `results/`: verified metrics, CSV decisions, figures and execution logs.
 - `docs/REPOSITORY_SETUP.md`: repository maintenance and redistribution guidance.
 
-Project repository: https://github.com/Rukh-sana/nothing-to-segment-Image-Segmentation-. The full private LMS submission includes the presentation, proof video, and original executed notebooks.
+Project repository: https://github.com/Rukh-sana/nothing-to-segment. The full private LMS submission includes the presentation, proof video, and original executed notebooks.
 
 This archive is self-contained for CPU reproduction. For public distribution, verify upstream ReasonSeg/model licences and permissions for derived masks, annotated queries and source imagery. The original ground-truth image dataset, original photo overlays, model weights, presentation and video are not included in this public-ready bundle. Confirm redistribution rights for queries, derived masks and scores before publishing; if rights are uncertain, keep them private and share the LMS archive with the assessor. Do not upload private data, model tokens or credentials.
 

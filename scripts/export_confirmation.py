@@ -3,7 +3,7 @@ import argparse,json
 from pathlib import Path
 import _path
 from evaluate_verified import read_jsonl,load,evaluate
-p=argparse.ArgumentParser();p.add_argument('--work',default='work');p.add_argument('--out',default='audited_results/confirmation');a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--work',default='work');p.add_argument('--out',default='results/confirmation');a=p.parse_args()
 root=Path(a.work);d=root/'confirmation'
 data={}
 for s in ['val','test']:

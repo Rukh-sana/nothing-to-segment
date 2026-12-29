@@ -11,8 +11,8 @@
 - New jackknife triage has 18/21 automatic coverage and 18/18 correct automatic target-existence decisions; 3 review cases, not resolved. Zero false automatic mask area; one null is unresolved, two real requests are also unresolved. No perfect overall or pixel accuracy claim.
 
 ## Execution checks
-The CPU replay was run using Python 3.12.16, NumPy 2.3.5, SciPy 1.17.0, Pillow 13.0.0, Matplotlib 3.10.8. It includes all nine audited evaluation/triage unit tests. The legacy null tests also passed (seven); the legacy QSCV core script requires OpenCV, which was unavailable in the audit runtime. Python source compilation passed. The full GPU environment was not installed or rerun. See audited_results/reproduction.log and legacy_tests.txt. The CPU replay does not require OpenCV, PyTorch, model weights, or source GT.
+The CPU replay was run using Python 3.12.16, NumPy 2.3.5, SciPy 1.17.0, Pillow 13.0.0, Matplotlib 3.10.8. It includes all nine audited evaluation/triage unit tests. The legacy null tests also passed (seven); the legacy QSCV core script requires OpenCV, which was unavailable in the audit runtime. Python source compilation passed. The full GPU environment was not installed or rerun. See [CPU run log](../results/reproduction.log) and [legacy tests](../results/legacy_tests.txt). The CPU replay does not require OpenCV, PyTorch, model weights, or source GT.
 
 
 ## Repository repair
-The uploaded GitHub archive contained only 13 root files. Its main.py called a nonexistent scripts/audit_benchmark.py and failed. The referenced reproduce_pilot.py and all five linked result files were absent. This candidate repository restores the full CPU replay tree and documents the triage result; it has not been pushed to GitHub.
+An earlier uploaded GitHub archive was incomplete. The current repository contains the CPU replay tree and saved results. The results directory is now consistently named `results/` in the documentation and replay scripts.
