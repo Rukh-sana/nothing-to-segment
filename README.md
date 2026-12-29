@@ -1,11 +1,6 @@
 # Nothing to Segment
 ## Calibration-aware abstention for reasoning segmentation
 
-Computer vision semester project · exploratory pilot and reproducible evaluation.
-
-**Status:** completed exploratory Seg-Zero pilot with 43 cached scored queries (22 validation, 21 test) on 16 disjoint image groups, plus a CPU-only extension on those same predictions. No fresh model inference is needed for reproduction. **The pilot is small and previously inspected; the extension is exploratory.**
-
-**Technical documentation:** [reproducibility and limitations](docs/ENGINEERING_AUDIT.md) · [research extension](docs/RESEARCH_EXTENSION.md). The final slides, original proposal, executed notebook outputs and results video are in the private LMS package.
 
 ## Research question and contribution
 
@@ -95,10 +90,6 @@ No-target segmentation and hallucination are established research topics. GRES (
 - `audited_results/`: verified metrics, CSV decisions, figures and execution logs.
 - `docs/REPOSITORY_SETUP.md`: repository maintenance and redistribution guidance.
 
-Project repository: https://github.com/Rukh-sana/nothing-to-segment-Image-Segmentation-. The full private LMS submission includes the presentation, proof video, and original executed notebooks.
 
-This archive is self-contained for CPU reproduction. For public distribution, verify upstream ReasonSeg/model licences and permissions for derived masks, annotated queries and source imagery. The original ground-truth image dataset, original photo overlays, model weights, presentation and video are not included in this public-ready bundle. Confirm redistribution rights for queries, derived masks and scores before publishing; if rights are uncertain, keep them private and share the LMS archive with the assessor. Do not upload private data, model tokens or credentials.
 
-## Contributions and transparency
 
-AI-assisted support was used for repository organization, documentation, code review, CPU reproducibility tooling and development of the exploratory jackknife analysis. The saved experimental predictions originate from the supplied executed pilot notebooks and score files. No new GPU inference is claimed. Refer to the course requirements for the formal AI-use declaration, if required.
